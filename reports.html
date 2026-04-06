@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Tuyển dụng - APEX</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Modern Filter Bar Styles */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .filter-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--bg-card);
+            padding: 8px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 20px rgba(232, 46, 95, 0.05); /* Pinkish soft shadow */
+            border: 1px solid rgba(232, 46, 95, 0.1);
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .filter-tabs {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+        }
+        
+        .filter-tab {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .filter-tab:hover:not(.active) {
+            color: var(--text-main);
+        }
+
+        .filter-tab.active {
+            background: var(--bg-card);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .filter-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .select-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 12px;
+            transition: all 0.2s ease;
+        }
+
+        .select-wrapper:hover {
+            border-color: rgba(232, 46, 95, 0.3);
+            box-shadow: 0 2px 12px rgba(232, 46, 95, 0.05);
+        }
+
+        .select-wrapper i {
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .select-wrapper select {
+            appearance: none;
+            border: none;
+            background: transparent;
+            padding: 10px 24px 10px 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .select-caret {
+            position: absolute;
+            right: 12px;
+            pointer-events: none;
+            color: var(--text-muted) !important;
+            font-size: 14px !important;
+        }
+
+        .date-range-picker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 16px;
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            margin-left: auto;
+        }
+
+        .date-range-picker:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .date-range-picker input[type="date"] {
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: var(--text-main);
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-apply {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-apply:hover {
+            background: #c91a4b;
+        }
+        
+        .btn-export {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-export:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(232, 46, 95, 0.2);
+        }
+
+        /* Chart Area Specifics */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.015);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .chart-card:hover {
+            box-shadow: 0 8px 30px rgba(232, 46, 95, 0.04);
+        }
+
+        .chart-header {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 16px;
+        }
+        
+        .chart-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .chart-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .chart-container-large {
+            height: 380px;
+            width: 100%;
+        }
+        .chart-container-small {
+            height: 320px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .trend-icon.up { color: var(--green); }
+        .trend-icon.down { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2L2 30H10L16 18L22 30H30L16 2Z" fill="#E82E5F"/>
+                    <path d="M16 18L10 30H22L16 18Z" fill="#B31A45"/>
+                </svg>
+                <span class="logo-text">APEX</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">
+                    <i class="ph ph-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-folder"></i>
+                    <span>Vị trí tuyển dụng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-users"></i>
+                    <span>Ứng viên</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-star"></i>
+                    <span>Quy trình Tuyển dụng</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <i class="ph ph-chart-bar"></i>
+                    <span>Báo cáo thống kê</span>
+                </a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="notification-btn">
+                <i class="ph ph-bell"></i>
+                <span class="badge">10</span>
+            </div>
+            <div class="profile">
+                <div class="avatar">
+                    <i class="ph ph-buildings"></i>
+                </div>
+                <span class="name">Nam Khánh</span>
+                <i class="ph ph-caret-down"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        
+        <div class="page-header">
+            <div class="header-top">
+                <h1 class="page-title">Báo cáo hiệu quả Tuyển dụng</h1>
+                <button class="btn-export"><i class="ph ph-download-simple"></i> Xuất dữ liệu</button>
+            </div>
+            
+            <div class="filter-controls">
+                
+                <!-- Tuần Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="this_week">Tuần này</button>
+                    <button class="filter-tab" data-filter="last_week">Tuần trước</button>
+                    <button class="filter-tab" data-filter="two_weeks_ago">2 Tuần trước</button>
+                </div>
+                
+                <div class="filter-divider"></div>
+
+                <!-- Native Dropdown for Months (Interactive) -->
+                <div class="select-wrapper">
+                    <i class="ph ph-calendar-check"></i>
+                    <select id="monthSelect">
+                        <option value="none">-- Chọn tháng --</option>
+                        <option value="month_4">Tháng 4 / 2026</option>
+                        <option value="month_3">Tháng 3 / 2026</option>
+                        <option value="month_2">Tháng 2 / 2026</option>
+                    </select>
+                    <i class="ph ph-caret-down select-caret"></i>
+                </div>
+                
+                <!-- Range Picker for Custom Dates -->
+                <div class="date-range-picker">
+                    <i class="ph ph-calendar-plus" style="color:var(--primary);"></i>
+                    <span>Từ: </span>
+                    <input type="date" id="dateStart" value="2026-04-01">
+                    <span> - Đến: </span>
+                    <input type="date" id="dateEnd" value="2026-04-06">
+                    <button class="btn-apply" id="btnCustomDate">Lọc</button>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Filtered Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon pink" style="background:#fef0f5; color:#e82e5f;"><i class="ph ph-file-text"></i></div>
+                    <span class="stat-label">TỔNG SỐ CV ĐÃ GỬI</span>
+                </div>
+                <div class="stat-value" id="val_cv" style="color: var(--primary);">124</div>
+                <div class="trend-wrapper" style="font-size: 12px; margin-top: 4px; font-weight: 500;">
+                    <i class="ph ph-trend-up trend-icon up"></i> <span id="trend_cv" class="trend-icon up">+12%</span> so với kỳ trước
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon blue"><i class="ph ph-users-three"></i></div>
+                    <span class="stat-label">TỔNG INTERVIEW</span>
+                </div>
+                <div class="stat-value" id="val_int" style="color: var(--blue);">45</div>
+                <div class="trend-wrapper" style="font-size: 12px; margin-top: 4px; font-weight: 500;">
+                    <i class="ph ph-trend-up trend-icon up"></i> <span id="trend_int" class="trend-icon up">+5%</span> so với kỳ trước
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon yellow"><i class="ph ph-handshake"></i></div>
+                    <span class="stat-label">TỔNG SỐ OFFER</span>
+                </div>
+                <div class="stat-value" id="val_off" style="color: var(--yellow);">12</div>
+                <div class="trend-wrapper" style="font-size: 12px; margin-top: 4px; font-weight: 500;">
+                    <i class="ph ph-trend-down trend-icon down"></i> <span id="trend_off" class="trend-icon down">-2%</span> so với kỳ trước
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon green"><i class="ph ph-check-circle"></i></div>
+                    <span class="stat-label">TỔNG ONBOARD</span>
+                </div>
+                <div class="stat-value" id="val_onb" style="color: var(--green);">8</div>
+                <div class="trend-wrapper" style="font-size: 12px; margin-top: 4px; font-weight: 500;">
+                    <i class="ph ph-trend-up trend-icon up"></i> <span id="trend_onb" class="trend-icon up">+15%</span> so với kỳ trước
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title"><i class="ph ph-chart-line-up" style="color:var(--primary);"></i> Biểu đồ xu hướng Tuyển dụng</h3>
+                    <p class="chart-subtitle" id="chartMainLabel">So sánh Lượng CV gửi, Interview, Offer, và Onboard theo kỳ</p>
+                </div>
+                <div class="chart-container-large">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title"><i class="ph ph-funnel" style="color:var(--primary);"></i> Tỷ lệ chuyển đổi Phễu</h3>
+                    <p class="chart-subtitle">Hiệu suất từ lúc Gửi CV đến Onboard</p>
+                </div>
+                <div class="chart-container-small">
+                    <canvas id="funnelChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="copyright" style="width: 100%; justify-content: center;">
+                © 2026 TD Consulting. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Mockup for Interactive Prototype
+        const ds = {
+            'this_week': {
+                lbl: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                cv: 124, int: 45, off: 12, onb: 8,
+                t_cv: 12, t_int: 5, t_off: -2, t_onb: 15,
+                d_cv: [25, 30, 20, 29, 15, 5],
+                d_int: [8, 12, 5, 10, 8, 2],
+                d_off: [2, 3, 1, 4, 2, 0],
+                d_onb: [1, 2, 1, 2, 2, 0]
+            },
+            'last_week': {
+                lbl: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                cv: 98, int: 32, off: 9, onb: 5,
+                t_cv: -5, t_int: 2, t_off: 0, t_onb: -1,
+                d_cv: [15, 20, 18, 25, 12, 8],
+                d_int: [5, 10, 6, 8, 3, 0],
+                d_off: [1, 2, 2, 3, 1, 0],
+                d_onb: [0, 1, 2, 1, 1, 0]
+            },
+            'two_weeks_ago': {
+                lbl: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+                cv: 150, int: 50, off: 18, onb: 10,
+                t_cv: 20, t_int: 15, t_off: 5, t_onb: 2,
+                d_cv: [30, 35, 25, 30, 20, 10],
+                d_int: [10, 15, 10, 8, 5, 2],
+                d_off: [3, 5, 2, 4, 3, 1],
+                d_onb: [2, 3, 1, 2, 2, 0]
+            },
+            'month_4': {
+                lbl: ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'],
+                cv: 320, int: 85, off: 24, onb: 15,
+                t_cv: 10, t_int: 8, t_off: 4, t_onb: 5,
+                d_cv: [80, 95, 75, 70],
+                d_int: [20, 25, 22, 18],
+                d_off: [5, 8, 6, 5],
+                d_onb: [3, 5, 4, 3]
+            },
+            'month_3': {
+                lbl: ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'],
+                cv: 290, int: 70, off: 18, onb: 10,
+                t_cv: -2, t_int: -5, t_off: -1, t_onb: 0,
+                d_cv: [60, 80, 70, 80],
+                d_int: [15, 20, 15, 20],
+                d_off: [4, 5, 4, 5],
+                d_onb: [2, 3, 2, 3]
+            },
+            'custom': {
+                lbl: ['Ngày 1', 'Ngày 2', 'Ngày 3', 'Ngày 4'],
+                cv: 55, int: 20, off: 5, onb: 2,
+                t_cv: 0, t_int: 0, t_off: 0, t_onb: 0,
+                d_cv: [10, 15, 12, 18],
+                d_int: [4, 6, 5, 5],
+                d_off: [1, 2, 1, 1],
+                d_onb: [0, 1, 0, 1]
+            }
+        };
+
+        const primaryPink = '#e82e5f';
+        const primaryPinkLight = 'rgba(232, 46, 95, 0.7)';
+
+        let trendChart, funnelChart;
+
+        function initCharts() {
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: 'Inter', size: 12, weight: 500 } } },
+                    tooltip: { backgroundColor: 'rgba(255, 255, 255, 0.95)', titleColor: '#1f2937', bodyColor: '#4b5563', borderColor: '#eaedf2', borderWidth: 1, padding: 12, usePointStyle: true }
+                }
+            };
+            
+            const ctxTrend = document.getElementById('trendChart').getContext('2d');
+            trendChart = new Chart(ctxTrend, {
+                type: 'bar',
+                data: { labels: [], datasets: [] },
+                options: {
+                    ...commonOptions,
+                    animation: { y: { easing: 'easeOutQuart', duration: 800 } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { borderDash: [4, 4], color: '#f1f5f9' }, border: { display: false } },
+                        x: { grid: { display: false }, border: { display: false } }
+                    }
+                }
+            });
+
+            const ctxFunnel = document.getElementById('funnelChart').getContext('2d');
+            funnelChart = new Chart(ctxFunnel, {
+                type: 'doughnut',
+                data: { labels: ['CV Đã Gửi', 'Interview', 'Offer', 'Onboard'], datasets: [] },
+                options: {
+                    ...commonOptions,
+                    cutout: '72%',
+                    animation: { animateScale: true, animateRotate: true, duration: 800 },
+                    plugins: { ...commonOptions.plugins }
+                }
+            });
+        }
+
+        function updateTrendUI(elId, val) {
+            const el = document.getElementById(elId);
+            const parent = el.parentElement;
+            const iEl = parent.querySelector('i');
+            
+            el.innerText = (val > 0 ? '+' : '') + val + '%';
+            
+            if (val >= 0) {
+                el.className = 'trend-icon up';
+                iEl.className = 'ph ph-trend-up trend-icon up';
+            } else {
+                el.className = 'trend-icon down';
+                iEl.className = 'ph ph-trend-down trend-icon down';
+            }
+        }
+
+        function applyData(key) {
+            const data = ds[key] || ds['this_week'];
+            
+            // Update Numbers
+            document.getElementById('val_cv').innerText = data.cv;
+            document.getElementById('val_int').innerText = data.int;
+            document.getElementById('val_off').innerText = data.off;
+            document.getElementById('val_onb').innerText = data.onb;
+            
+            // Update Trends
+            updateTrendUI('trend_cv', data.t_cv);
+            updateTrendUI('trend_int', data.t_int);
+            updateTrendUI('trend_off', data.t_off);
+            updateTrendUI('trend_onb', data.t_onb);
+
+            // Update Trend Chart
+            trendChart.data.labels = data.lbl;
+            trendChart.data.datasets = [
+                { label: 'Số CV Gửi', data: data.d_cv, backgroundColor: primaryPinkLight, hoverBackgroundColor: primaryPink, borderRadius: 6, barPercentage: 0.6 },
+                { label: 'Interview', data: data.d_int, backgroundColor: 'rgba(14, 165, 233, 0.7)', hoverBackgroundColor: '#0ea5e9', borderRadius: 6, barPercentage: 0.6 },
+                { label: 'Offer', type: 'line', data: data.d_off, borderColor: '#eab308', backgroundColor: '#eab308', borderWidth: 3, tension: 0.4, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointRadius: 5 },
+                { label: 'Onboard', type: 'line', data: data.d_onb, borderColor: '#22c55e', backgroundColor: '#22c55e', borderWidth: 3, tension: 0.4, pointBackgroundColor: '#fff', pointBorderWidth: 2, pointRadius: 5 }
+            ];
+            trendChart.update();
+
+            // Update Funnel Chart
+            funnelChart.data.datasets = [{
+                data: [data.cv, data.int, data.off, data.onb],
+                backgroundColor: [primaryPink, '#0ea5e9', '#eab308', '#22c55e'],
+                borderWidth: 0,
+                hoverOffset: 8
+            }];
+            funnelChart.update();
+        }
+
+        // Event Listeners for Filters
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            applyData('this_week'); // default
+
+            const tabs = document.querySelectorAll('.filter-tab');
+            const select = document.getElementById('monthSelect');
+            const btnCustomDate = document.getElementById('btnCustomDate');
+            
+            // Tab clicks
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Update active state
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    select.value = 'none'; // reset select
+                    
+                    const filterKey = tab.getAttribute('data-filter');
+                    applyData(filterKey);
+                });
+            });
+
+            // Select change
+            select.addEventListener('change', (e) => {
+                if(e.target.value !== 'none') {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    applyData(e.target.value);
+                }
+            });
+
+            // Custom Date Filter Apply
+            btnCustomDate.addEventListener('click', () => {
+                const sDate = document.getElementById('dateStart').value;
+                const eDate = document.getElementById('dateEnd').value;
+                if(!sDate || !eDate) {
+                    alert('Vui lòng chọn đầy đủ ngày bắt đầu và ngày kết thúc!');
+                    return;
+                }
+                
+                // reset others
+                tabs.forEach(t => t.classList.remove('active'));
+                select.value = 'none';
+                
+                // For prototype, just use the custom mock dataset
+                applyData('custom');
+            });
+        });
+    </script>
+</body>
+</html>

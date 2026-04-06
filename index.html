@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Placeholder close enough logo -->
+                    <path d="M16 2L2 30H10L16 18L22 30H30L16 2Z" fill="#E82E5F"/>
+                    <path d="M16 18L10 30H22L16 18Z" fill="#B31A45"/>
+                </svg>
+                <span class="logo-text">APEX</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-item active">
+                    <i class="ph ph-house"></i>
+                    <span>Trang chủ</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-folder"></i>
+                    <span>Vị trí tuyển dụng</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-users"></i>
+                    <span>Ứng viên</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-star"></i>
+                    <span>Quy trình Tuyển dụng</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="ph ph-chart-bar"></i>
+                    <span>Báo cáo thống kê</span>
+                </a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="notification-btn">
+                <i class="ph ph-bell"></i>
+                <span class="badge">10</span>
+            </div>
+            <div class="profile">
+                <div class="avatar">
+                    <i class="ph ph-buildings"></i>
+                </div>
+                <span class="name">Nam Khánh</span>
+                <i class="ph ph-caret-down"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon purple"><i class="ph ph-users"></i></div>
+                    <span class="stat-label">TỔNG SỐ HỒ SƠ</span>
+                </div>
+                <div class="stat-value">13</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon green"><i class="ph ph-file-text"></i></div>
+                    <span class="stat-label">SỐ OFFER</span>
+                </div>
+                <div class="stat-value">1</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon orange"><i class="ph ph-user-plus"></i></div>
+                    <span class="stat-label">SỐ ONBOARD</span>
+                </div>
+                <div class="stat-value">1</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div class="stat-icon blue"><i class="ph ph-suitcase"></i></div>
+                    <span class="stat-label">JOB ĐANG MỞ</span>
+                </div>
+                <div class="stat-value">7</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-column">
+                <!-- Lịch phỏng vấn -->
+                <div class="card schedule-card">
+                    <div class="card-header">
+                        <div class="icon blue-icon"><i class="ph ph-calendar-blank"></i></div>
+                        <h2>Lịch phỏng vấn</h2>
+                    </div>
+                    
+                    <div class="schedule-list">
+                        <div class="schedule-group">
+                            <div class="group-title"><div class="dot blue-dot"></div> Hôm nay - 06/04/2026</div>
+                            <div class="empty-state">
+                                <i class="ph ph-calendar-blank"></i>
+                                <span>Chưa có lịch phỏng vấn</span>
+                            </div>
+                        </div>
+                        <div class="schedule-group">
+                            <div class="group-title"><div class="dot orange-dot"></div> Ngày mai - 07/04/2026</div>
+                            <div class="empty-state">
+                                <i class="ph ph-calendar-blank"></i>
+                                <span>Chưa có lịch phỏng vấn</span>
+                            </div>
+                        </div>
+                        <div class="schedule-group">
+                            <div class="group-title"><div class="dot orange-dot"></div> Sắp tới - Các ngày tới</div>
+                            <div class="empty-state">
+                                <i class="ph ph-calendar-blank"></i>
+                                <span>Chưa có lịch phỏng vấn</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="schedule-summary">
+                        <div class="summary-left">
+                            <div class="summary-icon"><i class="ph ph-clock"></i></div>
+                            <div class="summary-text">
+                                <h3>Lịch trình tuần này</h3>
+                                <p>Bạn có <span>0 buổi phỏng vấn</span> đã được lên lịch</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Xem lịch đầy đủ →</button>
+                    </div>
+                </div>
+
+                <!-- Việc làm đang tuyển -->
+                <div class="card jobs-card">
+                    <div class="card-header">
+                        <div class="icon pink-icon"><i class="ph ph-suitcase"></i></div>
+                        <h2>Việc làm đang tuyển</h2>
+                        <a href="#" class="view-all">Xem tất cả ></a>
+                    </div>
+                    
+                    <div class="jobs-grid">
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>Phó Giám đốc Tài chính</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Hà Nội</div>
+                        </div>
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>Mobile Developer (Flutter)</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Hà Nội</div>
+                        </div>
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>C# Developer</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Bắc Kạn</div>
+                        </div>
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>GIÁM ĐỐC NHÂN SỰ</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Hà Nội</div>
+                        </div>
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>PRODUCT MANAGER</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Hà Nội</div>
+                        </div>
+                        <div class="job-item">
+                            <span class="tag tag-open">ĐANG MỞ</span>
+                            <h3>KẾ TOÁN TRƯỞNG</h3>
+                            <div class="location"><i class="ph ph-map-pin"></i> Hà Nội</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <!-- Đánh giá ứng viên -->
+                <div class="card review-card">
+                    <div class="card-header yellow-header">
+                        <div class="icon-title">
+                            <div class="icon yellow-icon"><i class="ph ph-warning"></i></div>
+                            <h2>Đánh giá Ứng viên</h2>
+                        </div>
+                        <span class="badge yellow-badge">1 ứng viên</span>
+                    </div>
+                    <p class="review-desc">CV các Ứng viên đã gửi cho khách hàng quá 3 ngày nhưng chưa có phản hồi</p>
+                    
+                    <div class="review-item">
+                        <div class="review-user">
+                            <div class="avatar yellow-avatar">PN</div>
+                            <div class="user-info">
+                                <h4>Phạm Minh Nghĩa</h4>
+                                <span>KẾ TOÁN TRƯỞNG</span>
+                            </div>
+                        </div>
+                        <div class="time"><i class="ph ph-clock"></i> 35 ngày</div>
+                    </div>
+                    
+                    <div class="empty-review">
+                        <div class="line-icon">-</div>
+                        <span>Chưa có ứng viên</span>
+                    </div>
+                    
+                    <button class="btn btn-outline-yellow">Xem tất cả cần theo dõi ></button>
+                </div>
+
+                <!-- Thông báo -->
+                <div class="card notif-card">
+                    <div class="card-header">
+                        <div class="icon-title">
+                            <div class="icon red-icon"><i class="ph ph-bell"></i></div>
+                            <h2>Thông báo <span class="notif-count">10 tin mới</span></h2>
+                        </div>
+                        <div class="pagination">
+                            <span><</span> 1/7 <span>></span>
+                        </div>
+                    </div>
+                    
+                    <div class="notif-list">
+                        <div class="notif-item unread">
+                            <div class="notif-icon"><i class="ph ph-push-pin"></i></div>
+                            <div class="notif-content">
+                                <h4>Ứng viên mới cho GIÁM ĐỐC NHÂN SỰ</h4>
+                                <p>Ứng viên TRẦN MINH TÍNH đã được giới thiệu cho vị trí GIÁM ĐỐC NHÂN SỰ. Vui lòng kiểm tra.</p>
+                                <span class="date">25/03/2026</span>
+                            </div>
+                            <div class="unread-dot"></div>
+                        </div>
+                        <div class="notif-item unread">
+                            <div class="notif-icon"><i class="ph ph-push-pin"></i></div>
+                            <div class="notif-content">
+                                <h4>Ứng viên mới cho KẾ TOÁN TRƯỞNG</h4>
+                                <p>Ứng viên Phạm Minh Nghĩa đã được giới thiệu cho vị trí KẾ TOÁN TRƯỞNG. Vui lòng kiểm tra.</p>
+                                <span class="date">05/03/2026</span>
+                            </div>
+                            <div class="unread-dot"></div>
+                        </div>
+                        <div class="notif-item unread">
+                            <div class="notif-icon"><i class="ph ph-push-pin"></i></div>
+                            <div class="notif-content">
+                                <h4>Ứng viên mới cho KẾ TOÁN TRƯỞNG</h4>
+                                <p>Ứng viên Dương Thành Nam đã được giới thiệu cho vị trí KẾ TOÁN TRƯỞNG. Vui lòng kiểm tra.</p>
+                                <span class="date">05/03/2026</span>
+                            </div>
+                            <div class="unread-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quản lý tuyển dụng -->
+                <div class="card promo-card">
+                    <div class="promo-header">
+                        <div class="icon pink-icon-solid"><i class="ph ph-users-three"></i></div>
+                        <div class="promo-title">
+                            <h2>Quản lý tuyển dụng</h2>
+                            <p>Pipeline ứng viên theo vị trí</p>
+                        </div>
+                    </div>
+                    <ul class="promo-features">
+                        <li><i class="ph ph-trend-up"></i> Theo dõi tiến độ ứng viên</li>
+                        <li><i class="ph ph-target"></i> Quản lý theo từng vị trí</li>
+                    </ul>
+                    <button class="btn btn-pink">Xem Pipeline Tuyển dụng →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col brand-col">
+                <div class="footer-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 2H10V6H6V22H2V2Z" fill="#E82E5F"/>
+                        <path d="M14 2H22V22H18V6H14V2Z" fill="#E82E5F"/>
+                    </svg>
+                    <span>TD Consulting<br><small>A trusted Recruitment Partner</small></span>
+                </div>
+                <p>Đối tác tin cậy trong lĩnh vực tuyển dụng nhân sự, mang đến giải pháp tối ưu cho doanh nghiệp và ứng viên.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Liên hệ</h3>
+                <ul>
+                    <li><i class="ph ph-envelope"></i> info@tdconsulting.com</li>
+                    <li><i class="ph ph-phone"></i> 0338 828 903</li>
+                    <li><i class="ph ph-map-pin"></i> 505 Minh Khai, Hai Bà Trưng, HN</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Liên kết</h3>
+                <ul>
+                    <li>Quản lý tuyển dụng</li>
+                    <li>Việc làm</li>
+                    <li>Ứng viên</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Pháp lý</h3>
+                <ul>
+                    <li>Điều khoản sử dụng</li>
+                    <li>Chính sách bảo mật</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="socials">
+                <i class="ph ph-linkedin-logo"></i>
+                <i class="ph ph-facebook-logo"></i>
+            </div>
+            <div class="copyright">
+                © 2026 TD Consulting. All rights reserved. <div class="help-btn"><i class="ph ph-question"></i></div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
