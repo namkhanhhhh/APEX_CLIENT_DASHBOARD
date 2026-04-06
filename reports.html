@@ -53,7 +53,7 @@
             background: var(--bg-card);
             padding: 8px;
             border-radius: var(--radius-md);
-            box-shadow: 0 4px 20px rgba(232, 46, 95, 0.05); /* Pinkish soft shadow */
+            box-shadow: 0 4px 20px rgba(232, 46, 95, 0.05);
             border: 1px solid rgba(232, 46, 95, 0.1);
             width: 100%;
             flex-wrap: wrap;
@@ -196,11 +196,6 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .btn-export:hover {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(232, 46, 95, 0.2);
-        }
 
         /* Chart Area Specifics */
         .charts-grid {
@@ -221,10 +216,6 @@
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
         
-        .chart-card:hover {
-            box-shadow: 0 8px 30px rgba(232, 46, 95, 0.04);
-        }
-
         .chart-header {
             margin-bottom: 20px;
             border-bottom: 1px dashed var(--border-color);
@@ -244,17 +235,109 @@
         }
 
         .chart-container-large {
-            height: 380px;
+            height: 520px; /* matching expanded right panel height */
             width: 100%;
         }
-        .chart-container-small {
-            height: 320px;
+        
+        /* Custom Funnel UI + Chart */
+        .doughnut-wrapper {
+            height: 220px;
             width: 100%;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .funnel-container {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .funnel-step {
+            display: flex;
             align-items: center;
-            margin-top: auto;
-            margin-bottom: auto;
+            position: relative;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+
+        .step-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            opacity: 0.1;
+            z-index: -1;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .step-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .step-stats {
+            font-size: 13px;
+            color: var(--text-main);
+            text-align: right;
+        }
+        
+        .step-stats b {
+            font-size: 14px;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .step-ratio {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .funnel-connector {
+            display: flex;
+            align-items: center;
+            padding: 6px 0 6px 20px;
+            position: relative;
+        }
+
+        .connector-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            border-left: 2px dashed #cbd5e1;
+            z-index: 0;
+        }
+
+        .connector-text {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 12px;
+        }
+        .connector-text b {
+            color: var(--primary);
         }
 
         .trend-icon.up { color: var(--green); }
@@ -310,7 +393,6 @@
     </nav>
 
     <main class="dashboard">
-        
         <div class="page-header">
             <div class="header-top">
                 <h1 class="page-title">Báo cáo hiệu quả Tuyển dụng</h1>
@@ -318,17 +400,12 @@
             </div>
             
             <div class="filter-controls">
-                
-                <!-- Tuần Filter Tabs -->
                 <div class="filter-tabs">
                     <button class="filter-tab active" data-filter="this_week">Tuần này</button>
                     <button class="filter-tab" data-filter="last_week">Tuần trước</button>
                     <button class="filter-tab" data-filter="two_weeks_ago">2 Tuần trước</button>
                 </div>
-                
                 <div class="filter-divider"></div>
-
-                <!-- Native Dropdown for Months (Interactive) -->
                 <div class="select-wrapper">
                     <i class="ph ph-calendar-check"></i>
                     <select id="monthSelect">
@@ -339,8 +416,6 @@
                     </select>
                     <i class="ph ph-caret-down select-caret"></i>
                 </div>
-                
-                <!-- Range Picker for Custom Dates -->
                 <div class="date-range-picker">
                     <i class="ph ph-calendar-plus" style="color:var(--primary);"></i>
                     <span>Từ: </span>
@@ -349,11 +424,9 @@
                     <input type="date" id="dateEnd" value="2026-04-06">
                     <button class="btn-apply" id="btnCustomDate">Lọc</button>
                 </div>
-                
             </div>
         </div>
 
-        <!-- Filtered Stats Row -->
         <div class="stats-row">
             <div class="stat-card">
                 <div class="stat-header">
@@ -410,11 +483,18 @@
             
             <div class="chart-card">
                 <div class="chart-header">
-                    <h3 class="chart-title"><i class="ph ph-funnel" style="color:var(--primary);"></i> Tỷ lệ chuyển đổi Phễu</h3>
-                    <p class="chart-subtitle">Hiệu suất từ lúc Gửi CV đến Onboard</p>
+                    <h3 class="chart-title"><i class="ph ph-funnel" style="color:var(--primary);"></i> Tỷ lệ chuyển đổi</h3>
+                    <p class="chart-subtitle">Tương quan so với Tổng số lượng và giữa các Phase</p>
                 </div>
-                <div class="chart-container-small">
+                
+                <!-- TOP: The Doughnut Chart -->
+                <div class="doughnut-wrapper">
                     <canvas id="funnelChart"></canvas>
+                </div>
+
+                <!-- BOTTOM: The visual step-by-step ratio -->
+                <div class="funnel-container" id="funnelContainer">
+                    <!-- Funnel items will be generated by JS -->
                 </div>
             </div>
         </div>
@@ -429,7 +509,6 @@
     </footer>
 
     <script>
-        // Data Mockup for Interactive Prototype
         const ds = {
             'this_week': {
                 lbl: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
@@ -489,7 +568,6 @@
 
         const primaryPink = '#e82e5f';
         const primaryPinkLight = 'rgba(232, 46, 95, 0.7)';
-
         let trendChart, funnelChart;
 
         function initCharts() {
@@ -519,12 +597,16 @@
             const ctxFunnel = document.getElementById('funnelChart').getContext('2d');
             funnelChart = new Chart(ctxFunnel, {
                 type: 'doughnut',
-                data: { labels: ['CV Đã Gửi', 'Interview', 'Offer', 'Onboard'], datasets: [] },
+                data: { labels: ['CV', 'Interview', 'Offer', 'Onboard'], datasets: [] },
                 options: {
                     ...commonOptions,
-                    cutout: '72%',
+                    cutout: '65%',
                     animation: { animateScale: true, animateRotate: true, duration: 800 },
-                    plugins: { ...commonOptions.plugins }
+                    layout: { padding: 10 },
+                    plugins: {
+                        legend: { display: false }, // Hide doughnut legend to avoid clutter, since details are below
+                        tooltip: { ...commonOptions.plugins.tooltip }
+                    }
                 }
             });
         }
@@ -545,22 +627,66 @@
             }
         }
 
+        function updateCustomFunnel(data) {
+            const total = data.cv; 
+            const steps = [
+                { label: 'CV Đã Gửi', val: data.cv, color: primaryPink },
+                { label: 'Interview', val: data.int, color: '#0ea5e9' },
+                { label: 'Offer', val: data.off, color: '#eab308' },
+                { label: 'Onboard', val: data.onb, color: '#22c55e' }
+            ];
+
+            let html = '';
+            for (let i = 0; i < steps.length; i++) {
+                const step = steps[i];
+                let pctTotal = total > 0 ? ((step.val / total) * 100).toFixed(1) : 0;
+                
+                let pctPrevText = '';
+                if (i > 0) {
+                    const prevVal = steps[i-1].val;
+                    const pctPrev = prevVal > 0 ? ((step.val / prevVal) * 100).toFixed(1) : 0;
+                    
+                    let metricMsg = `<i class="ph ph-arrow-down-right"></i> Tỷ lệ chuyển đổi: <b>${pctPrev}%</b> (Từ ${steps[i-1].label})`;
+                    
+                    pctPrevText = `
+                    <div class="funnel-connector">
+                        <div class="connector-line"></div>
+                        <div class="connector-text">
+                            ${metricMsg}
+                        </div>
+                    </div>`;
+                }
+
+                html += `
+                    ${pctPrevText}
+                    <div class="funnel-step">
+                        <div class="step-bar" style="background-color: ${step.color}; width: ${Math.max(3, pctTotal)}%;"></div>
+                        <div class="step-content">
+                            <span class="step-label" style="color: ${step.color};">${step.label}</span>
+                            <div class="step-stats">
+                                <b>${step.val}</b> / ${total} 
+                                <span class="step-ratio">(${pctTotal}% của Tổng)</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('funnelContainer').innerHTML = html;
+        }
+
         function applyData(key) {
             const data = ds[key] || ds['this_week'];
             
-            // Update Numbers
             document.getElementById('val_cv').innerText = data.cv;
             document.getElementById('val_int').innerText = data.int;
             document.getElementById('val_off').innerText = data.off;
             document.getElementById('val_onb').innerText = data.onb;
             
-            // Update Trends
             updateTrendUI('trend_cv', data.t_cv);
             updateTrendUI('trend_int', data.t_int);
             updateTrendUI('trend_off', data.t_off);
             updateTrendUI('trend_onb', data.t_onb);
 
-            // Update Trend Chart
             trendChart.data.labels = data.lbl;
             trendChart.data.datasets = [
                 { label: 'Số CV Gửi', data: data.d_cv, backgroundColor: primaryPinkLight, hoverBackgroundColor: primaryPink, borderRadius: 6, barPercentage: 0.6 },
@@ -570,7 +696,6 @@
             ];
             trendChart.update();
 
-            // Update Funnel Chart
             funnelChart.data.datasets = [{
                 data: [data.cv, data.int, data.off, data.onb],
                 backgroundColor: [primaryPink, '#0ea5e9', '#eab308', '#22c55e'],
@@ -578,31 +703,27 @@
                 hoverOffset: 8
             }];
             funnelChart.update();
+
+            updateCustomFunnel(data);
         }
 
-        // Event Listeners for Filters
         document.addEventListener('DOMContentLoaded', () => {
             initCharts();
-            applyData('this_week'); // default
+            applyData('this_week'); 
 
             const tabs = document.querySelectorAll('.filter-tab');
             const select = document.getElementById('monthSelect');
             const btnCustomDate = document.getElementById('btnCustomDate');
             
-            // Tab clicks
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
-                    // Update active state
                     tabs.forEach(t => t.classList.remove('active'));
                     tab.classList.add('active');
-                    select.value = 'none'; // reset select
-                    
-                    const filterKey = tab.getAttribute('data-filter');
-                    applyData(filterKey);
+                    select.value = 'none'; 
+                    applyData(tab.getAttribute('data-filter'));
                 });
             });
 
-            // Select change
             select.addEventListener('change', (e) => {
                 if(e.target.value !== 'none') {
                     tabs.forEach(t => t.classList.remove('active'));
@@ -610,20 +731,15 @@
                 }
             });
 
-            // Custom Date Filter Apply
             btnCustomDate.addEventListener('click', () => {
                 const sDate = document.getElementById('dateStart').value;
                 const eDate = document.getElementById('dateEnd').value;
                 if(!sDate || !eDate) {
-                    alert('Vui lòng chọn đầy đủ ngày bắt đầu và ngày kết thúc!');
+                    alert('Vui lòng chọn đầy đủ ngày !');
                     return;
                 }
-                
-                // reset others
                 tabs.forEach(t => t.classList.remove('active'));
                 select.value = 'none';
-                
-                // For prototype, just use the custom mock dataset
                 applyData('custom');
             });
         });
